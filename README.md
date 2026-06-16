@@ -7,9 +7,9 @@
 - [About](#about)
 - [Demo Access](#demo-access)
 - [Tech Stack](#tech-stack)
+- [Features](#features)
 - [Database Design](#database-design)
 - [System Architecture](#system-architecture-diagram)
-- [Features](#features)
 - [Backend Working](#backend-working)
   - [Authentication Flow](#authentication-flow)
   - [HTTP Communication Flow](#http-communicaton-flow)
@@ -59,32 +59,6 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 - Nginx
 - DigitalOcean Droplet
 
-## Database Design
-
-### ER diagram
-
-![alt text](./images/er_digram.png)
-
-### Collections Overview
-
-| Collection     | Purpose                                                     |
-| -------------- | ----------------------------------------------------------- |
-| `users`        | Stores user credentials, profile, OAuth info, passcode(otp) |
-| `posts`        | Blog posts with metadata, slug, and counters                |
-| `comments`     | Comments linked to posts and users                          |
-| `postLikes`    | Junction collection tracking which user liked which post    |
-| `commentLikes` | Junction collection tracking likes on comments              |
-
-### Key Design Decisions
-
-- `postLikes` and `commentLikes` as separate collections, provides efficient querying of "did this user like this post" without scanning embedded arrays, and allows paginated like lists
-- `likesCount` and `commentsCount` are denormalized on posts to avoid expensive count queries on every feed load, updated atomically on like/unlike
-- `authProvider` as enum — cleanly distinguishes local vs Google OAuth users
-
-## System Architecture Flow
-
-![alt text](./images/sys_architecture.png)
-
 ## Features
 
 ### Current V-1 Working Features
@@ -112,6 +86,32 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 - Paginated blog post feed with configurable page size in browser URL
 - Paginated search results
 - Post aggregation with author info & like status in a single DB query
+
+## Database Design
+
+### ER diagram
+
+![alt text](./images/er_digram.png)
+
+### Collections Overview
+
+| Collection     | Purpose                                                     |
+| -------------- | ----------------------------------------------------------- |
+| `users`        | Stores user credentials, profile, OAuth info, passcode(otp) |
+| `posts`        | Blog posts with metadata, slug, and counters                |
+| `comments`     | Comments linked to posts and users                          |
+| `postLikes`    | Junction collection tracking which user liked which post    |
+| `commentLikes` | Junction collection tracking likes on comments              |
+
+### Key Design Decisions
+
+- `postLikes` and `commentLikes` as separate collections, provides efficient querying of "did this user like this post" without scanning embedded arrays, and allows paginated like lists
+- `likesCount` and `commentsCount` are denormalized on posts to avoid expensive count queries on every feed load, updated atomically on like/unlike
+- `authProvider` as enum distinguishes local and Google OAuth users
+
+## System Architecture Flow
+
+![alt text](./images/sys_architecture.png)
 
 ## Backend Working
 
@@ -180,7 +180,7 @@ The file management is handled by the multer middleware, because express parses 
 
 ## Roadmap
 
-### v0 — Current working features
+### v0 — Current developed features
 
 - JWT auth with token rotation
 - OTP email verification
