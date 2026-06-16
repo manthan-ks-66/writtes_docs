@@ -183,11 +183,12 @@ The file management is handled by the multer middleware, because express parses 
 ### v0 — Current developed features
 
 - JWT auth with token rotation
-- OTP email verification
+- OTP based account verification
+- OTP based password update (Forgot password)
 - Google OAuth
 - Like / Unlike Post
-- Paginated feed + search
-- Avatar + profile update
+- Paginated Post Feeds and Query Feeds
+- Avatar + profile updates (profile management)
 - Axios token refresh interceptor
 - Docker + Nginx deployment on DigitalOcean Droplet
 
