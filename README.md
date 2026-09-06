@@ -93,13 +93,15 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 
 ### Collections Overview
 
-| Collection     | Purpose                                                     |
-| -------------- | ----------------------------------------------------------- |
-| `users`        | Stores user credentials, profile, OAuth info, passcode(otp) |
-| `posts`        | Blog posts with metadata, slug, and counters                |
-| `comments`     | Comments linked to posts and users                          |
-| `postLikes`    | Junction collection tracking which user liked which post    |
-| `commentLikes` | Junction collection tracking likes on comments              |
+| Collection     | Purpose                                                                          |
+| -------------- | -------------------------------------------------------------------------------- |
+| `users`        | Stores user credentials, profile, OAuth info, passcode(otp)                      |
+| `feedbacks`    | Feedbacks for project improvements and feature demands                           |
+| `posts`        | Blog posts with metadata, slug, and counters                                     |
+| `comments`     | Comments linked to posts and users                                               |
+| `postLikes`    | Junction collection tracking which user liked which post                         |
+| `commentLikes` | Junction collection tracking likes on comments                                   |
+| `readHistory`  | readHistory linked to users and posts to show users what contents they have read |
 
 ### Key Design Decisions
 
