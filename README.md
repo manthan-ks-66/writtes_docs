@@ -107,7 +107,7 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 - `likesCount` and `commentsCount` are denormalized on posts to avoid expensive count queries on every feed load, updated atomically on like/unlike
 - `authProvider` as enum distinguishes local and Google OAuth users
 
-## Business Architecture Flow
+## System Architecture Flow
 
 ![alt text](./images/sys_architecture.png)
 
