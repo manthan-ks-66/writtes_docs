@@ -21,7 +21,6 @@
 
 WRITTES is a full-stack blog writing and sharing web platform currently in development with a focus on security and developer-grade architecture. It features JWT-based token rotation auth system, cloud-based media management via ImageKit, a rich text editor powered by Lexical which is currently in development, MongoDB aggregation-based post feeds.
 
-> Source code is private. This repository documents the architecture, tech stack, design decisions, and system flows.
 
 ## Demo Access
 
@@ -109,7 +108,7 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 - `likesCount` and `commentsCount` are denormalized on posts to avoid expensive count queries on every feed load, updated atomically on like/unlike
 - `authProvider` as enum distinguishes local and Google OAuth users
 
-## System Architecture Flow
+## Business Architecture Flow
 
 ![alt text](./images/sys_architecture.png)
 
