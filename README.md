@@ -90,7 +90,7 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 
 ### ER diagram
 
-![alt text](./images/er_digram.png)
+![alt text](./images/er_diagram.png)
 
 ### Collections Overview
 
