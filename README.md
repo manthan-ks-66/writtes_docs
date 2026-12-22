@@ -23,8 +23,8 @@ WRITTES is a full-stack blog writing and sharing web platform currently in devel
 
 ## Demo Access
 
-- username: tester
-- password: Test@123
+- username: test_username
+- password: Test@5025
 
 ## Tech Stack
 
